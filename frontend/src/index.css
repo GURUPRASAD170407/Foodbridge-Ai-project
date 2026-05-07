@@ -1,0 +1,181 @@
+/* ============================================================
+   FoodBridge AI - Global Styles
+   ============================================================ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ─────────────────────────────────────────────────── */
+@layer base {
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-dark-900 text-white antialiased;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(16,185,129,0.05) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(249,115,22,0.05) 0%, transparent 40%);
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-dark-800; }
+  ::-webkit-scrollbar-thumb { @apply bg-primary-600 rounded-full; }
+}
+
+/* ── Glassmorphism Components ─────────────────────────────── */
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+  }
+
+  .glass-light {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+  }
+
+  .glass-card {
+    @apply glass p-6 transition-all duration-300;
+  }
+
+  .glass-card:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(16, 185, 129, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(16, 185, 129, 0.15);
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply bg-primary-500 hover:bg-primary-400 text-white font-semibold
+           px-6 py-3 rounded-xl transition-all duration-200 ease-out
+           hover:shadow-lg hover:shadow-primary-500/30 active:scale-95
+           focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2 focus:ring-offset-dark-900;
+  }
+
+  .btn-secondary {
+    @apply glass text-white font-semibold px-6 py-3 rounded-xl
+           transition-all duration-200 hover:bg-white/10 active:scale-95
+           focus:outline-none focus:ring-2 focus:ring-white/20;
+  }
+
+  .btn-accent {
+    @apply bg-accent-500 hover:bg-accent-400 text-white font-semibold
+           px-6 py-3 rounded-xl transition-all duration-200
+           hover:shadow-lg hover:shadow-accent-500/30 active:scale-95;
+  }
+
+  .btn-danger {
+    @apply bg-red-600 hover:bg-red-500 text-white font-semibold
+           px-6 py-3 rounded-xl transition-all duration-200 active:scale-95;
+  }
+
+  /* Input fields */
+  .input-field {
+    @apply w-full bg-dark-700/50 border border-white/10 rounded-xl px-4 py-3
+           text-white placeholder-gray-500 transition-all duration-200
+           focus:outline-none focus:border-primary-500 focus:bg-dark-700
+           focus:ring-2 focus:ring-primary-500/20;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-gray-300 mb-2;
+  }
+
+  /* Status badges */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .badge-green  { @apply badge bg-emerald-500/20 text-emerald-400 border border-emerald-500/30; }
+  .badge-yellow { @apply badge bg-yellow-500/20 text-yellow-400 border border-yellow-500/30; }
+  .badge-red    { @apply badge bg-red-500/20 text-red-400 border border-red-500/30; }
+  .badge-blue   { @apply badge bg-blue-500/20 text-blue-400 border border-blue-500/30; }
+  .badge-gray   { @apply badge bg-gray-500/20 text-gray-400 border border-gray-500/30; }
+
+  /* Stat cards */
+  .stat-card {
+    @apply glass-card flex flex-col gap-2;
+  }
+
+  .stat-value {
+    @apply text-3xl font-bold font-display text-white;
+  }
+
+  .stat-label {
+    @apply text-sm text-gray-400;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-400 to-accent-400 bg-clip-text text-transparent;
+  }
+
+  /* Page container */
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8;
+  }
+
+  /* Section header */
+  .section-title {
+    @apply text-2xl font-bold font-display text-white mb-6;
+  }
+
+  /* Sidebar nav item */
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400
+           hover:text-white hover:bg-white/5 transition-all duration-200 cursor-pointer;
+  }
+
+  .nav-item.active {
+    @apply bg-primary-500/20 text-primary-400 border border-primary-500/30;
+  }
+
+  /* Risk level colors */
+  .risk-low    { @apply badge-green; }
+  .risk-medium { @apply badge-yellow; }
+  .risk-high   { @apply badge-red; }
+
+  /* Leaflet map dark mode */
+  .leaflet-container {
+    background: #1a1d27 !important;
+    border-radius: 16px;
+  }
+
+  /* Chart wrapper */
+  .chart-wrapper {
+    @apply glass-card;
+    min-height: 300px;
+  }
+
+  /* Timeline */
+  .timeline-dot {
+    @apply w-3 h-3 rounded-full bg-primary-500 ring-4 ring-primary-500/20 flex-shrink-0;
+  }
+
+  .timeline-line {
+    @apply w-0.5 bg-gradient-to-b from-primary-500 to-transparent ml-1.5 flex-grow;
+  }
+}
+
+/* ── Utilities ────────────────────────────────────────────── */
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+
+  .bg-grid {
+    background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}
